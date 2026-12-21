@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tbilisi water outages — last 365 days by area and street</title>
+<meta name="description" content="Interactive map of water-supply interruptions in Tbilisi, Georgia, over the last 365 days: hex-cell heatmap, districts, neighbourhoods and streets, built from GWP notices relayed by the WETbilisi Telegram channels.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <header class="panel-head">
+      <h1>Tbilisi water outages</h1>
+      <p class="sub" id="windowText">Water-supply interruptions announced by Georgian Water and Power over the last 365 days.</p>
+    </header>
+
+    <section class="filters" aria-label="Filters">
+      <div class="row seg" role="radiogroup" aria-label="Outage type">
+        <button class="segbtn is-on" data-type="all">All outages</button>
+        <button class="segbtn" data-type="u">Emergency</button>
+        <button class="segbtn" data-type="p">Planned</button>
+      </div>
+      <div class="row seg" role="radiogroup" aria-label="Map layer">
+        <button class="segbtn is-on" data-layer="hex">Hex cells</button>
+        <button class="segbtn" data-layer="streets">Streets</button>
+        <button class="segbtn" data-layer="districts">Districts</button>
+      </div>
+      <div class="row">
+        <input id="search" type="search" placeholder="Find a street or neighbourhood (Georgian or English)" autocomplete="off" aria-label="Find a street">
+      </div>
+      <ul id="searchResults" class="results" hidden></ul>
+    </section>
+
+    <section id="legend" class="legend" aria-label="Legend"></section>
+
+    <section id="detail" class="detail">
+      <h2 id="detailTitle">All of Tbilisi</h2>
+      <p id="detailSub" class="muted"></p>
+      <div id="chart" class="chart"></div>
+      <div id="detailBody"></div>
+    </section>
+
+    <footer class="about">
+      <details>
+        <summary>About the data</summary>
+        <div id="aboutBody"></div>
+        <p>Source: GWP outage notices as relayed by the WETbilisi project's district Telegram channels (<a href="https://t.me/WETbilisi">t.me/WETbilisi</a>), which poll gwp.ge every 15 minutes. Follow-up posts about the same incident (restoration time changes) are collapsed, and identical posts in several channels count once. Street and district geometry © OpenStreetMap contributors (ODbL). An "incident" is one GWP notice; a notice listing many streets counts once for each street and for each hex cell those streets pass through.</p>
+      </details>
+    </footer>
+  </aside>
+  <main id="map" aria-label="Map"></main>
+  <div id="tip" class="tip" hidden></div>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
